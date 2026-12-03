@@ -932,7 +932,7 @@ export function LandingPage() {
                       href="https://www.yzilabs.com/easy-residency"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 min-h-12 px-[22px] bg-[#181A1E] hover:bg-black text-white hover:text-white font-['Space_Grotesk'] font-bold text-[15px] no-underline rounded transition-colors"
+                      className="inline-flex items-center gap-2.5 min-h-12 px-[22px] bg-[#181A1E] hover:bg-[#000] text-[#fff] hover:text-[#fff] font-['Space_Grotesk'] font-bold text-[15px] no-underline rounded transition-colors"
                     >
                       View on YZi Labs
                       <ArrowRight size={14} strokeWidth={2.4} />
@@ -946,7 +946,7 @@ export function LandingPage() {
                 >
                   <img src={yziDots} alt="" className="w-[300px] h-[300px]" />
                   <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-[#181A1E] text-[#F0B90B] px-3.5 py-2 rounded font-['Space_Grotesk'] font-bold text-[13px] tracking-[0.4px] whitespace-nowrap">
-                    EASY Residency S5 <span className="text-white">× AlloX</span>
+                    EASY Residency S5 <span className="text-[#fff]">× AlloX</span>
                   </div>
                 </div>
               </div>
