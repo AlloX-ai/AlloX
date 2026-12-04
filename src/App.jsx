@@ -13,6 +13,7 @@ import { PrivacyPage } from "./pages/PrivacyPage";
 import { CampaignRulesPage } from "./pages/CampaignRulesPage";
 import { MicaWhitepaperPage } from "./pages/MicaWhitepaperPage";
 import { TokenomicsPage } from "./pages/TokenomicsPage";
+import { TokenLaunchPage } from "./pages/TokenLaunchPage";
 function App() {
   const { pathname } = useLocation();
   const isWhitepaper = pathname === "/mica-whitepaper";
@@ -25,6 +26,7 @@ function App() {
         <Route path="/docs" element={<DocsPage />} />
         <Route path="/platform" element={<FoundationPage />} />
         <Route path="/tokenomics" element={<TokenomicsPage />} />
+        <Route path="/token-launch" element={<TokenLaunchPage />} />
         <Route path="/blog" element={<BlogPage />} />
         {/* <Route path="/blog/:postId" element={<BlogPostPage />} />
          */}

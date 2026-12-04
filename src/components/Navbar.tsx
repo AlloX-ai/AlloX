@@ -23,6 +23,7 @@ export function Navbar() {
     { label: 'Product', href: '/product' },
     { label: 'Docs', href: '/docs' },
     { label: 'Platform', href: '/platform' },
+    { label: 'Token Launch', href: '/token-launch' },
     // { label: 'Blog', href: '/blog' },
   ];
 

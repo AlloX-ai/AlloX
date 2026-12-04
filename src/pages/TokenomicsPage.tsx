@@ -92,14 +92,124 @@ function SectionHeading({ id, title, subtitle }: { id: string; title: string; su
   );
 }
 
-export function TokenomicsPage() {
+export function AllocationCard({ className = "" }: { className?: string }) {
   const [hovered, setHovered] = useState<number | null>(null);
-  const [mark, setMark] = useState(12);
+  return (
+    <GlassCard className={`flex flex-wrap overflow-hidden ${className}`}>
+      <div className="flex-[0_1_340px] min-w-[280px] p-8 border-b md:border-b-0 md:border-r border-gray-100 flex flex-col items-center justify-center gap-5 mx-auto">
+        <div
+          role="img"
+          aria-label={`Allocation: ${TRANCHES.map((t) => `${t.name} ${t.pct}%`).join(", ")}`}
+          className="relative w-[230px] h-[230px] rounded-full transition-transform"
+          style={{ background: donutGradient }}
+        >
+          <div className="absolute inset-[38px] rounded-full bg-white flex flex-col items-center justify-center text-center">
+            {hovered === null ? (
+              <>
+                <span className="text-xs text-gray-500">Total supply</span>
+                <span className="text-3xl font-bold tracking-tight leading-tight">1B</span>
+                <span className="text-xs text-gray-500">ALLOX</span>
+              </>
+            ) : (
+              <>
+                <span className="text-xs text-gray-500">{TRANCHES[hovered].name}</span>
+                <span className="text-3xl font-bold tracking-tight leading-tight">
+                  {TRANCHES[hovered].pct}%
+                </span>
+                <span className="text-xs text-gray-500 tabular-nums">
+                  {fmt(trancheAmount(TRANCHES[hovered]))}
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+        <span className="text-xs text-gray-500 text-center">Hover a row to see its share</span>
+      </div>
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    document.title = "Tokenomics";
-  }, []);
+      <div className="flex-[1_1_560px] min-w-0 overflow-x-auto">
+        <table className="w-full min-w-[620px] border-collapse text-sm whitespace-nowrap">
+          <thead>
+            <tr className="text-left text-gray-500 text-xs">
+              <th scope="col" className="pt-[22px] pb-3 pl-7 pr-4 font-medium">Tranche</th>
+              <th scope="col" className="pt-[22px] pb-3 px-3 font-medium">Allocation</th>
+              <th scope="col" className="pt-[22px] pb-3 px-3 font-medium text-right">Tokens</th>
+              <th scope="col" className="pt-[22px] pb-3 px-3 font-medium">TGE unlock</th>
+              <th scope="col" className="pt-[22px] pb-3 px-3 font-medium">Cliff</th>
+              <th scope="col" className="pt-[22px] pb-3 pl-3 pr-7 font-medium">Vesting</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TRANCHES.map((t, i) => (
+              <tr
+                key={t.name}
+                onMouseEnter={() => setHovered(i)}
+                onMouseLeave={() => setHovered(null)}
+                className={`border-t border-gray-100 transition-colors ${
+                  hovered === i ? "bg-gray-50" : ""
+                }`}
+              >
+                <th scope="row" className="py-4 pl-7 pr-4 text-left font-semibold">
+                  <span className="flex items-center gap-2.5">
+                    <span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: t.color }} />
+                    {t.name}
+                  </span>
+                </th>
+                <td className="py-4 px-3">
+                  <span className="flex items-center gap-2.5">
+                    <span className="font-bold w-9 tabular-nums">{t.pct}%</span>
+                    <span className="w-20 h-1.5 rounded-full bg-gray-100 overflow-hidden">
+                      <span
+                        className="block h-full"
+                        style={{ width: `${(t.pct / 35) * 100}%`, background: t.color }}
+                      />
+                    </span>
+                  </span>
+                </td>
+                <td className="py-4 px-3 text-right tabular-nums">{fmt(trancheAmount(t))}</td>
+                <td className="py-4 px-3">
+                  <span className="text-xs font-semibold px-2 py-[3px] rounded-md bg-gray-100 text-gray-700">
+                    {Math.round(t.tge * 100)}%
+                  </span>
+                </td>
+                <td className="py-4 px-3 text-gray-600">{t.cliff ? `${t.cliff} mo.` : "None"}</td>
+                <td className="py-4 pl-3 pr-7 text-gray-600">
+                  {t.vest ? `${t.vest} mo. linear` : "N/A"}
+                </td>
+              </tr>
+            ))}
+            <tr className="border-t border-gray-200 bg-gray-50 font-bold">
+              <th scope="row" className="py-4 pl-7 pr-4 text-left">Total</th>
+              <td className="py-4 px-3">100%</td>
+              <td className="py-4 px-3 text-right tabular-nums">1,000,000,000</td>
+              <td className="py-4 px-3 font-medium text-gray-600">15.0% of supply</td>
+              <td />
+              <td />
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </GlassCard>
+  );
+}
+
+export function UtilityGrid({ className = "" }: { className?: string }) {
+  return (
+    <div className={`grid sm:grid-cols-2 lg:grid-cols-4 gap-4 ${className}`}>
+      {UTILITIES.map(({ title, desc, Icon, iconWrap }) => (
+        <GlassCard key={title} hover className="p-[26px] flex flex-col gap-3.5">
+          <span className={`w-11 h-11 rounded-xl flex items-center justify-center ${iconWrap}`}>
+            <Icon size={20} />
+          </span>
+          <span className="text-lg font-bold">{title}</span>
+          <span className="text-sm text-gray-600 leading-relaxed">{desc}</span>
+        </GlassCard>
+      ))}
+    </div>
+  );
+}
+
+export function EmissionsCard({ className = "", initialMark = 12 }: { className?: string; initialMark?: number }) {
+  const [mark, setMark] = useState(initialMark);
 
   const layers = useMemo(() => {
     const months = Array.from({ length: MAX_MONTH + 1 }, (_, m) => m);
@@ -119,6 +229,120 @@ export function TokenomicsPage() {
   const markTotal = TRANCHES.reduce((sum, t) => sum + unlockedAt(t, mark), 0);
   const markPct = `${((markTotal / SUPPLY) * 100).toFixed(2)}%`;
   const markX = (mark / MAX_MONTH) * CHART_W;
+
+  return (
+    <GlassCard className={`p-6 md:p-7 flex flex-wrap gap-7 ${className}`}>
+      <div className="flex-[2_1_560px] min-w-0 flex flex-col gap-3.5">
+        <div className="flex flex-wrap justify-between items-baseline gap-3">
+          <span className="text-lg font-bold">Unlocked supply over time</span>
+          <span className="text-xs text-gray-500">Months after TGE</span>
+        </div>
+        <div className="relative">
+          <svg
+            viewBox={`0 0 ${CHART_W} ${CHART_H}`}
+            preserveAspectRatio="none"
+            role="img"
+            aria-label="Stacked chart of unlocked ALLOX by tranche from TGE to month 48"
+            className="w-full h-[280px] block"
+          >
+            {[0, 65, 130, 195].map((gy) => (
+              <line
+                key={gy}
+                x1="0"
+                x2={CHART_W}
+                y1={gy}
+                y2={gy}
+                strokeWidth="1"
+                vectorEffect="non-scaling-stroke"
+                className="stroke-gray-100"
+              />
+            ))}
+            {layers.map((l) => (
+              <polygon key={l.color} points={l.points} fill={l.color} fillOpacity="0.85" />
+            ))}
+            <line
+              x1={markX}
+              x2={markX}
+              y1="0"
+              y2={CHART_H}
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+              vectorEffect="non-scaling-stroke"
+              className="stroke-gray-900"
+            />
+          </svg>
+          <span className="absolute left-0 top-0 pointer-events-none text-[11px] text-gray-500">
+            100%
+          </span>
+        </div>
+        <div className="flex justify-between text-[11px] text-gray-500 tabular-nums">
+          <span>TGE</span>
+          <span>12</span>
+          <span>24</span>
+          <span>36</span>
+          <span>48</span>
+        </div>
+        <div role="tablist" aria-label="Milestone" className="flex flex-wrap gap-2">
+          {MILESTONES.map((m) => {
+            const on = mark === m;
+            return (
+              <button
+                key={m}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => setMark(m)}
+                className={`h-[34px] px-3.5 rounded-full border text-[13px] font-semibold cursor-pointer transition-colors ${
+                  on
+                    ? "bg-black text-white border-black"
+                    : "bg-white text-gray-700 border-gray-200 hover:border-gray-300"
+                }`}
+              >
+                {m ? `Month ${m}` : "TGE"}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="flex-[1_1_300px] min-w-0 flex flex-col gap-3.5 p-5 rounded-2xl bg-gray-50 border border-gray-100">
+        <span className="text-[13px] text-gray-500">
+          {mark ? `Unlocked by month ${mark}` : "Unlocked at TGE"}
+        </span>
+        <span className="flex flex-col">
+          <span className="text-3xl font-bold tracking-tight tabular-nums">{markPct}</span>
+          <span className="text-[13px] text-gray-600 tabular-nums">{fmt(markTotal)} ALLOX unlocked</span>
+        </span>
+        <span className="h-2 rounded-full bg-gray-200 overflow-hidden">
+          <span className="block h-full bg-gray-900 transition-[width] duration-300" style={{ width: markPct }} />
+        </span>
+        <ul className="m-0 p-0 list-none flex flex-col gap-2.5">
+          {TRANCHES.map((t) => {
+            const u = unlockedAt(t, mark);
+            return (
+              <li key={t.name} className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-[13px]">
+                <span className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: t.color }} />
+                  {t.name}
+                </span>
+                <span className="tabular-nums pl-[18px] sm:pl-0">
+                  <span className="font-semibold">{fmt(u)}</span>{" "}
+                  <span className="text-gray-500">· {Math.round((u / trancheAmount(t)) * 100)}% of tranche</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </GlassCard>
+  );
+}
+
+export function TokenomicsPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.title = "Tokenomics";
+  }, []);
 
   return (
     <div className="min-h-screen bg-pattern">
@@ -228,116 +452,13 @@ export function TokenomicsPage() {
               subtitle="1,000,000,000 ALLOX split across five tranches."
             />
           </div>
-          <GlassCard className="mt-5 flex flex-wrap overflow-hidden">
-            <div className="flex-[0_1_340px] min-w-[280px] p-8 border-b md:border-b-0 md:border-r border-gray-100 flex flex-col items-center justify-center gap-5 mx-auto">
-              <div
-                role="img"
-                aria-label={`Allocation: ${TRANCHES.map((t) => `${t.name} ${t.pct}%`).join(", ")}`}
-                className="relative w-[230px] h-[230px] rounded-full transition-transform"
-                style={{ background: donutGradient }}
-              >
-                <div className="absolute inset-[38px] rounded-full bg-white flex flex-col items-center justify-center text-center">
-                  {hovered === null ? (
-                    <>
-                      <span className="text-xs text-gray-500">Total supply</span>
-                      <span className="text-3xl font-bold tracking-tight leading-tight">1B</span>
-                      <span className="text-xs text-gray-500">ALLOX</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="text-xs text-gray-500">{TRANCHES[hovered].name}</span>
-                      <span className="text-3xl font-bold tracking-tight leading-tight">
-                        {TRANCHES[hovered].pct}%
-                      </span>
-                      <span className="text-xs text-gray-500 tabular-nums">
-                        {fmt(trancheAmount(TRANCHES[hovered]))}
-                      </span>
-                    </>
-                  )}
-                </div>
-              </div>
-              <span className="text-xs text-gray-500 text-center">Hover a row to see its share</span>
-            </div>
-
-            <div className="flex-[1_1_560px] min-w-0 overflow-x-auto">
-              <table className="w-full min-w-[620px] border-collapse text-sm whitespace-nowrap">
-                <thead>
-                  <tr className="text-left text-gray-500 text-xs">
-                    <th scope="col" className="pt-[22px] pb-3 pl-7 pr-4 font-medium">Tranche</th>
-                    <th scope="col" className="pt-[22px] pb-3 px-3 font-medium">Allocation</th>
-                    <th scope="col" className="pt-[22px] pb-3 px-3 font-medium text-right">Tokens</th>
-                    <th scope="col" className="pt-[22px] pb-3 px-3 font-medium">TGE unlock</th>
-                    <th scope="col" className="pt-[22px] pb-3 px-3 font-medium">Cliff</th>
-                    <th scope="col" className="pt-[22px] pb-3 pl-3 pr-7 font-medium">Vesting</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {TRANCHES.map((t, i) => (
-                    <tr
-                      key={t.name}
-                      onMouseEnter={() => setHovered(i)}
-                      onMouseLeave={() => setHovered(null)}
-                      className={`border-t border-gray-100 transition-colors ${
-                        hovered === i ? "bg-gray-50" : ""
-                      }`}
-                    >
-                      <th scope="row" className="py-4 pl-7 pr-4 text-left font-semibold">
-                        <span className="flex items-center gap-2.5">
-                          <span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: t.color }} />
-                          {t.name}
-                        </span>
-                      </th>
-                      <td className="py-4 px-3">
-                        <span className="flex items-center gap-2.5">
-                          <span className="font-bold w-9 tabular-nums">{t.pct}%</span>
-                          <span className="w-20 h-1.5 rounded-full bg-gray-100 overflow-hidden">
-                            <span
-                              className="block h-full"
-                              style={{ width: `${(t.pct / 35) * 100}%`, background: t.color }}
-                            />
-                          </span>
-                        </span>
-                      </td>
-                      <td className="py-4 px-3 text-right tabular-nums">{fmt(trancheAmount(t))}</td>
-                      <td className="py-4 px-3">
-                        <span className="text-xs font-semibold px-2 py-[3px] rounded-md bg-gray-100 text-gray-700">
-                          {Math.round(t.tge * 100)}%
-                        </span>
-                      </td>
-                      <td className="py-4 px-3 text-gray-600">{t.cliff ? `${t.cliff} mo.` : "None"}</td>
-                      <td className="py-4 pl-3 pr-7 text-gray-600">
-                        {t.vest ? `${t.vest} mo. linear` : "N/A"}
-                      </td>
-                    </tr>
-                  ))}
-                  <tr className="border-t border-gray-200 bg-gray-50 font-bold">
-                    <th scope="row" className="py-4 pl-7 pr-4 text-left">Total</th>
-                    <td className="py-4 px-3">100%</td>
-                    <td className="py-4 px-3 text-right tabular-nums">1,000,000,000</td>
-                    <td className="py-4 px-3 font-medium text-gray-600">15.0% of supply</td>
-                    <td />
-                    <td />
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </GlassCard>
+          <AllocationCard className="mt-5" />
 
           {/* Utility */}
           <div className="mt-[72px]">
             <SectionHeading id="utility" title="Utility" subtitle="What holding ALLOX unlocks on AlloX." />
           </div>
-          <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {UTILITIES.map(({ title, desc, Icon, iconWrap }) => (
-              <GlassCard key={title} hover className="p-[26px] flex flex-col gap-3.5">
-                <span className={`w-11 h-11 rounded-xl flex items-center justify-center ${iconWrap}`}>
-                  <Icon size={20} />
-                </span>
-                <span className="text-lg font-bold">{title}</span>
-                <span className="text-sm text-gray-600 leading-relaxed">{desc}</span>
-              </GlassCard>
-            ))}
-          </div>
+          <UtilityGrid className="mt-5" />
 
           {/* Emissions */}
           <div className="mt-[72px]">
@@ -347,110 +468,7 @@ export function TokenomicsPage() {
               subtitle="How much ALLOX is unlocked over time, by tranche."
             />
           </div>
-          <GlassCard className="mt-5 p-6 md:p-7 flex flex-wrap gap-7">
-            <div className="flex-[2_1_560px] min-w-0 flex flex-col gap-3.5">
-              <div className="flex flex-wrap justify-between items-baseline gap-3">
-                <span className="text-lg font-bold">Unlocked supply over time</span>
-                <span className="text-xs text-gray-500">Months after TGE</span>
-              </div>
-              <div className="relative">
-                <svg
-                  viewBox={`0 0 ${CHART_W} ${CHART_H}`}
-                  preserveAspectRatio="none"
-                  role="img"
-                  aria-label="Stacked chart of unlocked ALLOX by tranche from TGE to month 48"
-                  className="w-full h-[280px] block"
-                >
-                  {[0, 65, 130, 195].map((gy) => (
-                    <line
-                      key={gy}
-                      x1="0"
-                      x2={CHART_W}
-                      y1={gy}
-                      y2={gy}
-                      strokeWidth="1"
-                      vectorEffect="non-scaling-stroke"
-                      className="stroke-gray-100"
-                    />
-                  ))}
-                  {layers.map((l) => (
-                    <polygon key={l.color} points={l.points} fill={l.color} fillOpacity="0.85" />
-                  ))}
-                  <line
-                    x1={markX}
-                    x2={markX}
-                    y1="0"
-                    y2={CHART_H}
-                    strokeWidth="1.5"
-                    strokeDasharray="4 4"
-                    vectorEffect="non-scaling-stroke"
-                    className="stroke-gray-900"
-                  />
-                </svg>
-                <span className="absolute left-0 top-0 pointer-events-none text-[11px] text-gray-500">
-                  100%
-                </span>
-              </div>
-              <div className="flex justify-between text-[11px] text-gray-500 tabular-nums">
-                <span>TGE</span>
-                <span>12</span>
-                <span>24</span>
-                <span>36</span>
-                <span>48</span>
-              </div>
-              <div role="tablist" aria-label="Milestone" className="flex flex-wrap gap-2">
-                {MILESTONES.map((m) => {
-                  const on = mark === m;
-                  return (
-                    <button
-                      key={m}
-                      type="button"
-                      role="tab"
-                      aria-selected={on}
-                      onClick={() => setMark(m)}
-                      className={`h-[34px] px-3.5 rounded-full border text-[13px] font-semibold cursor-pointer transition-colors ${
-                        on
-                          ? "bg-black text-white border-black"
-                          : "bg-white text-gray-700 border-gray-200 hover:border-gray-300"
-                      }`}
-                    >
-                      {m ? `Month ${m}` : "TGE"}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="flex-[1_1_300px] min-w-0 flex flex-col gap-3.5 p-5 rounded-2xl bg-gray-50 border border-gray-100">
-              <span className="text-[13px] text-gray-500">
-                {mark ? `Unlocked by month ${mark}` : "Unlocked at TGE"}
-              </span>
-              <span className="flex flex-col">
-                <span className="text-3xl font-bold tracking-tight tabular-nums">{markPct}</span>
-                <span className="text-[13px] text-gray-600 tabular-nums">{fmt(markTotal)} ALLOX unlocked</span>
-              </span>
-              <span className="h-2 rounded-full bg-gray-200 overflow-hidden">
-                <span className="block h-full bg-gray-900 transition-[width] duration-300" style={{ width: markPct }} />
-              </span>
-              <ul className="m-0 p-0 list-none flex flex-col gap-2.5">
-                {TRANCHES.map((t) => {
-                  const u = unlockedAt(t, mark);
-                  return (
-                    <li key={t.name} className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-[13px]">
-                      <span className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: t.color }} />
-                        {t.name}
-                      </span>
-                      <span className="tabular-nums pl-[18px] sm:pl-0">
-                        <span className="font-semibold">{fmt(u)}</span>{" "}
-                        <span className="text-gray-500">· {Math.round((u / trancheAmount(t)) * 100)}% of tranche</span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </GlassCard>
+          <EmissionsCard className="mt-5" />
 
           {/* CTA */}
           <div className="mt-[72px] px-8 md:px-10 py-9 rounded-3xl bg-black text-white flex flex-wrap justify-between items-center gap-6">
