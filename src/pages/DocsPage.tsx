@@ -708,6 +708,50 @@ export function DocsPage() {
                         <span className="text-green-600 font-medium">Live</span>
                       </div>
                     </GlassCard>
+                    <GlassCard className="p-8 ">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-12 h-12 bg-[#a5c8f6] rounded-xl flex items-center justify-center text-2xl">
+                          <img
+                            src="https://cdn.allox.ai/allox/networks/arbitrum.webp"
+                            className="w-8 h-8"
+                            alt=""
+                          />
+                        </div>
+                        <div>
+                          <h3 className="text-xl font-bold">Arbitrum</h3>
+                          <p className="text-sm text-gray-600">Mainnet</p>
+                        </div>
+                      </div>
+                      <p className="text-gray-600 mb-4">
+                        Fast, low-cost Ethereum L2 with deep DeFi liquidity.
+                      </p>
+                      <div className="flex items-center gap-2 text-sm">
+                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <span className="text-green-600 font-medium">Live</span>
+                      </div>
+                    </GlassCard>
+                    <GlassCard className="p-8 ">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-12 h-12 bg-[#d9ffca] rounded-xl flex items-center justify-center text-2xl">
+                          <img
+                            src="https://cdn.allox.ai/allox/networks/robinhoodChain.png"
+                            className="w-8 h-8"
+                            alt=""
+                          />
+                        </div>
+                        <div>
+                          <h3 className="text-xl font-bold">Robinhood Chain</h3>
+                          <p className="text-sm text-gray-600">Mainnet</p>
+                        </div>
+                      </div>
+                      <p className="text-gray-600 mb-4">
+                        Built for tokenized stocks and real-world assets.
+                      </p>
+                      <div className="flex items-center gap-2 text-sm">
+                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <span className="text-green-600 font-medium">Live</span>
+                      </div>
+                    </GlassCard>
                   </div>
                 </div>
               )}

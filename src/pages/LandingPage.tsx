@@ -804,6 +804,12 @@ export function LandingPage() {
                   /> <span>Crypto Pulse</span>
                 </li>
                 <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-green-600 flex-shrink-0 mt-0.5"
+                  /> <span>Backed by YZi Labs: EASY Residency S5</span>
+                </li>
+                <li className="flex items-start gap-2">
                   <div className="w-4 h-4 border-2 border-gray-400 rounded-full flex-shrink-0 mt-0.5"></div>
                   <span>Token Launch (TGE)</span>
                 </li>
