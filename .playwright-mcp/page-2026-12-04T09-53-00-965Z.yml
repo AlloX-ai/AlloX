@@ -1,0 +1,42 @@
+- generic [active] [ref=e1]:
+  - banner "Artifact controls" [ref=e3]:
+    - toolbar "Page tools" [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - button "AlloX Landing Tokenomics" [ref=e8] [cursor=pointer]:
+            - generic [ref=e11]:
+              - generic [ref=e12]: AlloX Landing Tokenomics
+              - generic [aria-hidden] [ref=e15]: 
+          - generic [ref=e16]: Content is user-generated and unverified.
+        - generic [ref=e17]:
+          - button "Share, shared with anyone who has the link" [ref=e18] [cursor=pointer]:
+            - generic [ref=e21]:
+              - generic [aria-hidden] [ref=e22]: 
+              - text: Share
+          - status [ref=e23]
+          - alert [ref=e24]
+          - link "Sign in" [ref=e25] [cursor=pointer]:
+            - /url: /login?returnTo=%2Fartifact%2FDWdDxzYdaYfnzKt9XfVhpS
+  - main [ref=e29]:
+    - generic [ref=e30]:
+      - generic [ref=e31]:
+        - status "Loading"
+      - iframe [ref=e32]:
+        - paragraph [ref=f4e3]: Loading…
+  - generic:
+    - generic:
+      - alert
+      - generic:
+        - alert
+        - status
+  - status [ref=e33]
+  - status [ref=e34]
+  - status [ref=e35]
+  - status [ref=e36]: Sign in to see this artifact’s data
+  - status [ref=e37]
+  - status [ref=e38]
+  - status [ref=e39]
+  - generic [ref=e42]:
+    - generic [ref=e43]: Sign in to see this artifact’s data
+    - link "Sign in" [ref=e45] [cursor=pointer]:
+      - /url: /login?returnTo=%2Fartifact%2FDWdDxzYdaYfnzKt9XfVhpS

@@ -1,0 +1,45 @@
+[     160ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporting'. @ :1
+[     394ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://claude.ai/api/account?parts=identity:1
+[     445ms] [WARNING] Allow attribute will take precedence over 'allowfullscreen'. @ https://claude.ai/assets/v1/frame-shell-wLlcmzP7.js:1
+[     575ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com') does not match the recipient window's origin ('https://claude.ai'). @ https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/frame-shell-deferred-BkAo2stc.js:11
+[     667ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_warmup:1
+[     667ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_warmup:1
+[     859ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/?__frame_v=manifest.12dce5e761bfbe65.json:1
+[    2436ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/app.js:11
+[    2438ms] [WARNING] [design] comments capability not served; artboard comments stay off @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/app.js:40
+[    2447ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ about:srcdoc:1
+[    2458ms] [WARNING] <meta name="apple-mobile-web-app-capable" content="yes"> is deprecated. Please include <meta name="mobile-web-app-capable" content="yes"> @ https://claude.ai/artifact/DWdDxzYdaYfnzKt9XfVhpS:1
+[    2475ms] [INFO] Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner. @ https://claude.ai/artifact/DWdDxzYdaYfnzKt9XfVhpS:1
+[    3931ms] [WARNING] [appifact-flags:v2] "design_direct_mounts" is not declared in design's artifact.json (capabilities.flags.keys), so it can never have a value — the read takes its default @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/?__frame_v=manifest.12dce5e761bfbe65.json:5
+[    3967ms] [WARNING] [design] comments capability not served; artboard comments stay off @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/app.js:40
+[    4171ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/app.js:78
+[    4189ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ about:srcdoc:1
+[    4363ms] [ERROR] Error: <path> attribute d: Expected moveto path command ('M' or 'm'), "{{u.icon}}". @ about:srcdoc:152
+[    4363ms] [ERROR] Error: <line> attribute y1: Expected length, "{{g.y}}". @ about:srcdoc:171
+[    4363ms] [ERROR] Error: <line> attribute y2: Expected length, "{{g.y}}". @ about:srcdoc:171
+[    4364ms] [ERROR] Error: <polygon> attribute points: Expected number, "{{l.pts}}". @ about:srcdoc:172
+[    4364ms] [ERROR] Error: <line> attribute x1: Expected length, "{{markX}}". @ about:srcdoc:173
+[    4364ms] [ERROR] Error: <line> attribute x2: Expected length, "{{markX}}". @ about:srcdoc:173
+[    4406ms] [WARNING] [dc-runtime] Tokenomics: {{ r.name }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    4406ms] [WARNING] [dc-runtime] Tokenomics: {{ r.pct }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    4406ms] [WARNING] [dc-runtime] Tokenomics: {{ r.tokens }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    4406ms] [WARNING] [dc-runtime] Tokenomics: {{ r.tge }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    4406ms] [WARNING] [dc-runtime] Tokenomics: {{ r.cliff }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    4407ms] [WARNING] [dc-runtime] Tokenomics: {{ r.vest }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    4548ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/app.js:78
+[    4574ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ about:srcdoc:1
+[    4661ms] [ERROR] Error: <path> attribute d: Expected moveto path command ('M' or 'm'), "{{s.icon}}". @ about:srcdoc:175
+[    4662ms] [ERROR] Error: <path> attribute d: Expected moveto path command ('M' or 'm'), "{{u.icon}}". @ about:srcdoc:239
+[    4662ms] [ERROR] Error: <line> attribute y1: Expected length, "{{g.y}}". @ about:srcdoc:254
+[    4662ms] [ERROR] Error: <line> attribute y2: Expected length, "{{g.y}}". @ about:srcdoc:254
+[    4662ms] [ERROR] Error: <polygon> attribute points: Expected number, "{{l.pts}}". @ about:srcdoc:255
+[    4662ms] [ERROR] Error: <line> attribute x1: Expected length, "{{markX}}". @ about:srcdoc:256
+[    4662ms] [ERROR] Error: <line> attribute x2: Expected length, "{{markX}}". @ about:srcdoc:256
+[    4749ms] [WARNING] [dc-runtime] TokenLaunch: {{ r.name }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    4749ms] [WARNING] [dc-runtime] TokenLaunch: {{ r.pct }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    4749ms] [WARNING] [dc-runtime] TokenLaunch: {{ r.tokens }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    4750ms] [WARNING] [dc-runtime] TokenLaunch: {{ r.tge }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    4750ms] [WARNING] [dc-runtime] TokenLaunch: {{ r.cliff }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    4750ms] [WARNING] [dc-runtime] TokenLaunch: {{ r.vest }} never resolved — rendered as empty @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js:307
+[    8154ms] [WARNING] The resource https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/artifact-type/dc-runtime.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://65508e8a-7591-4339-8000-6b7820cae75f.frame.claudeusercontent.com/_f/1796304512-029a/?__frame_v=manifest.12dce5e761bfbe65.json:1
+[  125641ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=849ffabf:20101
