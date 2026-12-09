@@ -172,7 +172,7 @@ const TOPICS = [
   "Press and media",
 ];
 
-function Heading({
+export function Heading({
   id,
   eyebrow,
   title,
