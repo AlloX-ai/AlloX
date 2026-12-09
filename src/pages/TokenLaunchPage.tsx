@@ -65,6 +65,12 @@ const KPIS = [
 type Tag = "product" | "token" | "campaign" | "milestone";
 const UPDATES: { date: string; tag: Tag; title: string; desc: string }[] = [
   {
+    date: "Dec 08, 2026",
+    tag: "product",
+    title: "PancakeSwap Unified Swap API",
+    desc: "Swaps now route through PancakeSwap's Unified Swap API on every chain AlloX supports, for more liquidity and better prices.",
+  },
+  {
     date: "Nov 28, 2026",
     tag: "milestone",
     title: "AlloX joins YZi Labs EASY Residency Season 5",
