@@ -570,3 +570,23 @@ h1, h2, h3, h4, h5, h6 {
 .dark .btn-secondary:hover { background: #ffffff26; border-color: #fff3; }
 .dark ::selection { background: #ffffff26; }
 .dark :focus-visible { outline-color: #ffffff80; }
+
+/* SDK page: code typing, result card, bars */
+.sdk-ln { display: block; min-height: 1.75em; clip-path: inset(0 100% 0 0); animation: sdk-type .45s steps(24, end) forwards; }
+.sdk-res { opacity: 0; animation: sdk-rise .5s cubic-bezier(.2, .7, .2, 1) forwards; }
+.sdk-bar { transform-origin: left; transform: scaleX(0); animation: sdk-bar .6s ease-out .3s forwards; }
+.sdk-res .sdk-bar { animation-delay: 2.6s; }
+.sdk-fd { animation: sdk-fd .3s ease-out both; }
+.sdk-pop { animation: sdk-pop .45s ease-out both; }
+.sdk-blink { animation: sdk-blink 1s steps(1) infinite; }
+.sdk-glow { animation: sdk-glow 1.6s 2.8s infinite; }
+@keyframes sdk-type { to { clip-path: inset(0 0 0 0); } }
+@keyframes sdk-rise { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes sdk-bar { to { transform: scaleX(1); } }
+@keyframes sdk-fd { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes sdk-pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes sdk-blink { 50% { opacity: 0; } }
+@keyframes sdk-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, .35); } 50% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .sdk-ln, .sdk-res, .sdk-bar, .sdk-fd, .sdk-pop, .sdk-blink, .sdk-glow { animation: none; clip-path: none; opacity: 1; transform: none; }
+}

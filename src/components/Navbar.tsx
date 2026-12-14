@@ -24,6 +24,7 @@ export function Navbar() {
     { label: 'Docs', href: '/docs' },
     { label: 'Platform', href: '/platform' },
     { label: 'Token Launch', href: '/token-launch' },
+    { label: 'SDK', href: '/sdk' },
     // { label: 'Blog', href: '/blog' },
   ];
 

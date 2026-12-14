@@ -1,5 +1,12 @@
 import { GlassCard } from "../components/GlassCard";
-import { ArrowRight, CheckCircle2, Download, Shield, Sparkles, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Download,
+  Shield,
+  Sparkles,
+  Zap,
+} from "lucide-react";
 import { useEffect } from "react";
 import { Link, useLocation, useParams } from "react-router";
 
@@ -7,13 +14,14 @@ export function FoundationPage() {
   const brandAssets = [
     {
       name: "AlloX Logo Package",
-      description: "A complete collection of official AlloX logos and approved variations, with clear usage guidelines to ensure consistent and accurate brand representation across all platforms.",
+      description:
+        "A complete collection of official AlloX logos and approved variations, with clear usage guidelines to ensure consistent and accurate brand representation across all platforms.",
       format: "ZIP (SVG, PNG)",
       size: "2.4 MB",
     },
   ];
   const location = useLocation();
-  const eventId = location.hash
+  const eventId = location.hash;
 
   const scrollToElement = () => {
     const element = document.getElementById(eventId.slice(1, eventId.length));
@@ -36,12 +44,10 @@ export function FoundationPage() {
     }
   }, [eventId]);
 
-
   useEffect(() => {
     document.title = "Foundation";
     // window.scrollTo(0, 0);
   }, []);
-
 
   const partners = [
     { name: "BNB Chain", icon: "bnbChain.svg" },
@@ -70,7 +76,8 @@ export function FoundationPage() {
     { name: "Aspecta", icon: "aspecta.png" },
     { name: "Sonar by Echo", icon: "echo.png" },
     { name: "4D Labs", icon: "4DLabs.png" },
-  ]
+    { name: "Moss AI", icon: "mossAi.png" },
+  ];
 
   return (
     <div className="min-h-screen bg-pattern">
@@ -88,9 +95,8 @@ export function FoundationPage() {
           </h1>
 
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed animate-slide-up">
-            The AlloX Platform builds AI-powered infrastructure that
-            transforms market narratives into diversified, risk-managed
-            portfolios.
+            The AlloX Platform builds AI-powered infrastructure that transforms
+            market narratives into diversified, risk-managed portfolios.
           </p>
         </div>
       </section>
@@ -151,11 +157,11 @@ export function FoundationPage() {
               broader thematic opportunities and proper risk management.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed max-w-4xl mx-auto">
-              AlloX Platform solves this by transforming market narratives
-              into investable baskets. Our AI handles token selection,
-              allocation, and rebalancing, bringing institutional-grade
-              portfolio management to everyone while maintaining complete
-              transparency and decentralization.
+              AlloX Platform solves this by transforming market narratives into
+              investable baskets. Our AI handles token selection, allocation,
+              and rebalancing, bringing institutional-grade portfolio management
+              to everyone while maintaining complete transparency and
+              decentralization.
             </p>
           </GlassCard>
         </div>
@@ -260,7 +266,11 @@ export function FoundationPage() {
                   investing and our AI-powered basket construction methodology.
                 </p>
               </div>
-              <a href="https://docsend.com/v/zs2hz/allox-deck" target="_blank" className="btn-primary w-full justify-center">
+              <a
+                href="https://docsend.com/v/zs2hz/allox-deck"
+                target="_blank"
+                className="btn-primary w-full justify-center"
+              >
                 View Deck
               </a>
             </GlassCard>
@@ -278,11 +288,15 @@ export function FoundationPage() {
 
                 <h3 className="text-2xl font-bold mb-3">Litepaper (KR)</h3>
                 <p className="text-gray-600 mb-6 leading-relaxed">
-                  AlloX의 내러티브 기반 투자 비전 및 AI 기반 바스켓 구성 방법론에
-                  대한 포괄적인 개요.
+                  AlloX의 내러티브 기반 투자 비전 및 AI 기반 바스켓 구성
+                  방법론에 대한 포괄적인 개요.
                 </p>
               </div>
-              <a href="https://docsend.com/v/zs2hz/allox-deck-kr" target="_blank" className="btn-primary w-full justify-center">
+              <a
+                href="https://docsend.com/v/zs2hz/allox-deck-kr"
+                target="_blank"
+                className="btn-primary w-full justify-center"
+              >
                 피치 덱 열기
               </a>
             </GlassCard>
@@ -365,7 +379,10 @@ export function FoundationPage() {
       </section>
 
       {/* Partners Section */}
-      <section className="py-24 px-6 bg-gradient-to-b from-gray-50/50 to-transparent" id="partners">
+      <section
+        className="py-24 px-6 bg-gradient-to-b from-gray-50/50 to-transparent"
+        id="partners"
+      >
         <div className="max-w-[1440px] mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl mb-4">Partners & Backers</h2>
@@ -376,14 +393,19 @@ export function FoundationPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
             {partners.map((partner) => (
-              <GlassCard className="p-8 flex items-center justify-center hover:scale-105 transition-transform duration-300" key={partner.name}>
+              <GlassCard
+                className="p-8 flex items-center justify-center hover:scale-105 transition-transform duration-300"
+                key={partner.name}
+              >
                 <div className="text-center">
                   <img
                     src={`https://cdn.allox.ai/allox/partners/${partner.icon}`}
                     alt={partner.name}
                     className="h-12 mx-auto mb-4"
                   />
-                  <p className="text-xs font-medium text-gray-600">{partner.name}</p>
+                  <p className="text-xs font-medium text-gray-600">
+                    {partner.name}
+                  </p>
                 </div>
               </GlassCard>
             ))}
@@ -404,7 +426,8 @@ export function FoundationPage() {
                 </div>
                 <h2 className="text-4xl md:text-5xl mb-6">Audited & Secure</h2>
                 <p className="text-xl text-gray-600 mb-8">
-                  Our dApp has been rigorously audited by a leading blockchain security firm to ensure the safety of your assets.
+                  Our dApp has been rigorously audited by a leading blockchain
+                  security firm to ensure the safety of your assets.
                 </p>
                 <div className="flex flex-col lg:flex-row items-center gap-4">
                   <a

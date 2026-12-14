@@ -31,6 +31,7 @@ const partners = [
   { name: "Aspecta", icon: "aspecta.png" },
   { name: "Sonar by Echo", icon: "echo.png" },
   { name: "4D Labs", icon: "4DLabs.png" },
+  { name: "Moss AI", icon: "mossAi.png" },
 
 ];
 
