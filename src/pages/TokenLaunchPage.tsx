@@ -65,6 +65,12 @@ const KPIS = [
 type Tag = "product" | "token" | "campaign" | "milestone";
 const UPDATES: { date: string; tag: Tag; title: string; desc: string }[] = [
   {
+    date: "Dec 16 2026",
+    tag: "product",
+    title: "Stocks Upgraded",
+    desc: "Build a stock portfolio in under 60 seconds. New Stocks page with your holdings, today's movers and search by market cap, 24h change and volume.",
+  },
+  {
     date: "Dec 08, 2026",
     tag: "product",
     title: "PancakeSwap Unified Swap API",
