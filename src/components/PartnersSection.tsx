@@ -32,6 +32,8 @@ const partners = [
   { name: "Sonar by Echo", icon: "echo.png" },
   { name: "4D Labs", icon: "4DLabs.png" },
   { name: "Moss AI", icon: "mossAi.png" },
+  { name: "Renaiss Protocol", icon: "renaissProtocol.png" },
+  { name: "Gen Layer", icon: "genLayer.png" },
 
 ];
 
