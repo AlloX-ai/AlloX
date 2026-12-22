@@ -65,6 +65,18 @@ const KPIS = [
 type Tag = "product" | "token" | "campaign" | "milestone";
 const UPDATES: { date: string; tag: Tag; title: string; desc: string }[] = [
   {
+    date: "Dec 22 2026",
+    tag: "milestone",
+    title: "New Partnerships",
+    desc: "We're joining forces with Renaiss Protocol and GenLayer to bring new opportunities, collaborations, and exciting experiences to our community. Two new partnerships, more to come!",
+  },
+  {
+    date: "Dec 17 2026",
+    tag: "product",
+    title: "Volume League Season 3",
+    desc: "Volume League is back for Season 3! Compete, climb the leaderboard, and share in the massive $100,000 prize pool.",
+  },
+  {
     date: "Dec 16 2026",
     tag: "product",
     title: "Stocks Upgraded",
